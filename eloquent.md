@@ -4,7 +4,7 @@ Foxdb includes Eloquent, an object-relational mapper (ORM) that makes it enjoyab
 
 <br>
 
- >:warning:  In this section, we don't have some features that Laravel has, but we have tried to provide useful items for use
+ >:warning: In this section, we do not have all the facilities that Laravel has, but we have tried to provide useful items for use
 
 <br>
 
