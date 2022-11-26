@@ -46,3 +46,41 @@ class Flight extends Model
     protected $table = 'my_flights';
 }
 ```
+
+
+## Timestamps
+By default, Eloquent expects created_at and updated_at columns to exist on your model's corresponding database table. Eloquent will automatically set these column's values when models are created or updated. If you do not want these columns to be automatically managed by Eloquent, you should define a $timestamps property on your model with a value of false:
+
+```PHP
+<?php
+ 
+namespace App\Models;
+ 
+use Foxdb\Model;
+ 
+class Flight extends Model
+{
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    protected $timestamps = false;
+}
+```
+
+You may want to personalize and limit the fields that you receive as an output, for this we use the `visible` method
+```PHP
+<?php
+ 
+namespace App\Models;
+ 
+use Foxdb\Model;
+ 
+class Flight extends Model
+{
+    protected $table = 'my_flights';
+
+    protected $visible = ['id', 'title', 'customer_id'];
+}
+```
