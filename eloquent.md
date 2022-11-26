@@ -4,6 +4,10 @@ Foxdb includes Eloquent, an object-relational mapper (ORM) that makes it enjoyab
 
 <br>
 
+ >:warning:  In this section, we don't have some features that Laravel has, but we have tried to provide useful items for use
+
+<br>
+
 ## Eloquent model contracts
 
 Models are placed in the app/Models folder. Let's examine a basic model class and discuss some key Eloquent conventions:
@@ -83,4 +87,30 @@ class Flight extends Model
 
     protected $visible = ['id', 'title', 'customer_id'];
 }
+```
+
+<br>
+
+## Retrieving Models
+
+Once you have created a model and its associated database table, you are ready to start retrieving data from your database. You can think of each Eloquent model as a powerful [query builder](https://github.com/webrium/foxdb) allowing you to fluently query the database table associated with the model. The model's `get` method will retrieve all of the records from the model's associated database table:
+
+
+```PHP
+use App\Models\Flight;
+ 
+foreach (Flight::get() as $flight) {
+    echo $flight->name;
+}
+```
+
+### Building Queries
+
+The Eloquent `get` method will return all of the results in the model's table. However, since each Eloquent model serves as a [query builder](https://github.com/webrium/foxdb), you may add additional constraints to queries and then invoke the get method to retrieve the results:
+
+```PHP
+$flights = Flight::where('active', 1)
+               ->orderBy('name')
+               ->take(10)
+               ->get();
 ```
