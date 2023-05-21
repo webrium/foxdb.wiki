@@ -35,8 +35,16 @@ This method adds an "id" column to the table with the specified name and sets it
 ```PHP
 integer($name)
 ```
-
 This method adds an integer column to the table with the specified name.
+
+### boolean()
+
+```PHP
+boolean($name)
+```
+Creates a boolean column with the specified name.
+
+
 
 ### string()
 
