@@ -1,287 +1,285 @@
-This is a PHP class called "Schema" which is used to generate SQL queries for creating, altering and dropping database tables. The class has various methods to define different types of table columns such as "id", "integer", "string", "text", "json", "timestamps" and many more. 
+# `Schema` Class Documentation
 
-### Constructor
+The `Schema` class in the `Foxdb` namespace provides a simple and intuitive interface for creating and modifying database tables. It offers various methods for defining different types of table columns, indices and constraints. Here is the documentation for the available public methods:
 
-```PHP
-__construct($table)
-```
+## `__construct($table)`
 
-This method is the constructor of the class which takes the name of the table as an argument.
+The constructor method accepts a single argument `$table`, which is the name of the database table to create or modify.
 
-### id()
-
-```PHP
-id($name='id')
-```
-For Example:
-
-```PHP
+```php
 $schema = new Foxdb\Schema('users');
-$schema->id();
 ```
 
-This method adds an "id" column to the table with the specified name and sets it as the primary key.
+## `id($name='id')`
 
-### increments()
+This method adds an auto-incrementing integer column with the specified name `$name`, defaulting to `'id'`. It also declares the column as the primary key of the table.
 
-```PHP
-increments($name='id')
+```php
+$schema->id(); // creates an 'id' column
+$schema->id('user_id'); // creates a 'user_id' column
 ```
 
-This method adds an "id" column to the table with the specified name and sets it as the primary key. It is similar to the "id()" method.
+## `increments($name='id')`
 
-### integer()
+This method is identical to `id()`.
 
-```PHP
-integer($name)
-```
-This method adds an integer column to the table with the specified name.
+## `integer($name)`
 
-### boolean()
+This method adds an integer column with the specified name `$name`.
 
-```PHP
-boolean($name)
-```
-Creates a boolean column with the specified name.
-
-
-
-### string()
-
-```PHP
-string($name,$length=255)
+```php
+$schema->integer('age');
 ```
 
-This method adds a string column to the table with the specified name and length.
+## `string($name, $length=255)`
 
-### text()
+This method adds a string column with the specified name `$name` and length `$length`, defaulting to `255`.
 
-```PHP
-text($name)
+```php
+$schema->string('name');
+$schema->string('email', 100);
 ```
 
-This method adds a text column to the table with the specified name.
+## `text($name)`
 
-### longText()
+This method adds a text column with the specified name `$name`.
 
-```PHP
-longText($name)
+```php
+$schema->text('bio');
 ```
 
-This method adds a long text column to the table with the specified name.
+## `longText($name)`
 
-### json()
+This method adds a long text column with the specified name `$name`.
 
-```PHP
-json($name)
+```php
+$schema->longText('description');
 ```
 
-This method adds a JSON column to the table with the specified name.
+## `json($name)`
 
-### timestamps()
+This method adds a JSON column with the specified name `$name`.
 
-```PHP
-timestamps()
+```php
+$schema->json('data');
 ```
 
-This method adds "created_at" and "updated_at" columns to the table with the default timestamp values.
+## `timestamps()`
 
-### create()
+This method adds two timestamp columns named `'created_at'` and `'updated_at'` to the table.
 
-```PHP
-create()
+```php
+$schema->timestamps();
 ```
 
-This method generates a SQL query to create a new table with the defined columns.
+## `default($value)`
 
-### drop()
+This method sets the default value of the last column added to `$value`.
 
-```PHP
-drop()
+```php
+$schema->string('name')->default('John Doe');
 ```
 
-This method generates a SQL query to drop an existing table.
+## `nullable()`
 
-### change()
+This method sets the nullable property of the last added column to `true`.
 
-```PHP
-change()
+```php
+$schema->string('phone')->nullable();
 ```
 
-This method generates a SQL query to alter an existing table by adding, dropping or modifying columns.
+## `time($name)`
 
-### addColumn()
+This method adds a time column with the specified name `$name`.
 
-```PHP
-addColumn($name,$type,$after=null)
+```php
+$schema->time('duration');
 ```
 
-This method adds a new column to the table with the specified name and data type. It can also specify the position of the new column using the "after" parameter.
+## `date($name)`
 
-### dropColumn()
+This method adds a date column with the specified name `$name`.
 
-```PHP
-dropColumn($name)
+```php
+$schema->date('birthday');
 ```
 
-This method drops the column with the specified name from the table.
+## `float($name, $length='10,2')`
 
-### renameColumn()
+This method adds a float column with the specified name `$name` and length `$length`, defaulting to `'10, 2'`.
 
-```PHP
-renameColumn($name,$new_name,$type)
+```php
+$schema->float('price', '8,2');
 ```
 
-This method renames the column with the specified name to the new name and changes its data type.
+## `year($name)`
 
-### modifyColumn()
+This method adds a year column with the specified name `$name`.
 
-```PHP
-modifyColumn($name,$type)
+```php
+$schema->year('born_year');
 ```
 
-This method modifies the data type of the column with the specified name.
+## `double($name, $length='10,2')`
 
-### addIndex()
+This method adds a double-precision float column with the specified name `$name` and length `$length`, defaulting to `'10, 2'`.
 
-```PHP
-addIndex($name,$columns,$type='INDEX')
+```php
+$schema->double('salary', '15, 2');
 ```
 
-This method adds an index to the table with the specified name and columns.
+## `enum($name, array $values)`
 
-### dropIndex()
+This method adds an enumeration column named `$name` with the allowed values specified in the `$values` array.
 
-```PHP
-dropIndex($name)
+```php
+$schema->enum('gender', ['male', 'female', 'other']);
 ```
 
-This method drops the index with the specified name from the table.
+## `boolean($name)`
 
-### addForeign()
+This method adds a boolean column with the specified name `$name`.
 
-```PHP
-addForeign($name,$column,$table,$references,$onDelete='CASCADE',$onUpdate='CASCADE')
+```php
+$schema->boolean('is_active');
 ```
 
-This method adds a foreign key constraint to the table with the specified name, column, referenced table, and references. It can also specify the actions to perform on update and delete.
+## `create($engine='InnoDB', $charset='utf8mb4', $collate='utf8mb4_unicode_ci')`
 
-### dropForeign()
+This method generates and executes an SQL query to create the table using the columns and constraints defined previously.
 
-```
-dropForeign($name)
-```
-
-This method drops the foreign key constraint with the specified name from the table.
-
-### default()
-
-```PHP
-default($value)
+```php
+$sql = $schema->create();
 ```
 
-This method sets the default value for the most recently added column.
+## `drop()`
 
-### nullable()
+This method generates and executes an SQL query to drop the table if it exists.
 
-```PHP
-nullable()
+```php
+$sql = $schema->drop();
 ```
 
-This method sets the "NULL" attribute for the most recently added column.
+## `change()`
 
-### time()
+This method generates and executes an SQL query to alter the table by adding or modifying columns and constraints.
 
-```PHP
-time($name)
+```php
+$schema->addColumn('age', 'INT')->nullable()->default(18);
+$sql = $schema->change();
 ```
 
-This method adds a time column to the table with the specified name.
+## `addColumn($name, $type, $after=null)`
 
-### date()
+This method adds a new column named `$name` of the specified SQL data type `$type`. The optional parameter `$after` specifies the column to add this one after.
 
-```PHP
-date($name)
+```php
+$schema->addColumn('email', 'VARCHAR', 'name');
 ```
 
-This method adds a date column to the table with the specified name.
+## `dropColumn($name)`
 
-### float()
+This method drops the column with the specified name `$name`.
 
-```PHP
-float($name,$length='10,2')
+```php
+$schema->dropColumn('phone');
 ```
 
-This method adds a float column to the table with the specified name and length.
+## `renameColumn($name, $new_name, $type)`
 
-### year()
+This method renames the column with the specified name `$name` to `$new_name` and changes its SQL data type to `$type`.
 
-```PHP
-year($name)
+```php
+$schema->renameColumn('old_name', 'new_name', 'INT');
 ```
 
-This method adds a year column to the table with the specified name.
+## `modifyColumn($name, $type)`
 
-### double()
+This method modifies the SQL data type of the column with the specified name `$name` to `$type`.
 
-```PHP
-double($name,$length='10,2')
+```php
+$schema->modifyColumn('name', 'VARCHAR(50)');
 ```
 
-This method adds a double column to the table with the specified name and length.
+## `addIndex($name, $columns, $type='INDEX')`
 
-### enum()
+This method adds an index with the specified name `$name` on the columns specified in the `$columns` array. The optional parameter `$type` specifies the type of index, defaulting to `INDEX`.
 
-```PHP
-enum($name,array $values)
+```php
+$schema->addIndex('age_index', ['age', 'created_at'], 'UNIQUE');
 ```
 
-This method adds an enum column to the table with the specified name and values.
+## `dropIndex($name)`
 
-### Examples
+This method drops the index with the specified name `$name`.
 
-1. Create a new table called "users" with id, name and email , password, created_at, updated_at columns:
+```php
+$schema->dropIndex('email_index');
+```
 
-```PHP
+## `addForeign($name, $column, $table, $references, $onDelete='CASCADE', $onUpdate='CASCADE')`
+
+This method adds a foreign key constraint with the specified name `$name` that references the column `$references` in the table `$table`, for the column `$column`. The optional parameters `$onDelete` and `$onUpdate` specify the actions to take when the referenced row is deleted or updated, respectively.
+
+```php
+$schema->addForeign('user_id_foreign', 'user_id', 'users', 'id', 'CASCADE', 'NO ACTION');
+```
+
+## `dropForeign($name)`
+
+This method drops the foreign key constraint with the specified name `$name`.
+
+```php
+$schema->dropForeign('user_id_foreign');
+```
+
+## `utf8mb4($collation='utf8mb4_unicode_ci')`
+
+This method sets the collation of the last added column to `utf8mb4` and the specified `$collation`.
+
+```php
+$schema->string('name')->utf8mb4();
+```
+
+## `utf8($collation='utf8_unicode_ci')`
+
+This method sets the collation of the last added column to `utf8` and the specified `$collation`.
+
+```php
+$schema->string('email')->utf8();
+```
+
+## Examples
+
+Here are some usage examples for the `Schema` class:
+
+```php
+// create a table with id, name, email and password columns
 $schema = new Foxdb\Schema('users');
 $schema->id()
        ->string('name')
        ->string('email')
        ->string('password')
-       ->timestamps()
        ->create();
+
+// add an age column to the table
+$schema->addColumn('age', 'INT')->nullable()->default(18)->change();
+
+// rename the email column to login_email
+$schema->renameColumn('email', 'login_email', 'VARCHAR(255)')->change();
+
+// drop the password column from the table
+$schema->dropColumn('password')->change();
+
+// add an index on the name column
+$schema->addIndex('name_index', ['name'])->change();
+
+// add a foreign key constraint on the user_id column
+$schema->addForeign('user_id_foreign', 'user_id', 'users', 'id')->change();
+
+// drop the age column from the table
+$schema->dropColumn('age')->change();
+
+// drop the users table
+$sql = $schema->drop();
 ```
-
-2. Add a new column called "age" to the "users" table:
-
-```PHP
-$schema = new Foxdb\Schema('users');
-$schema->addColumn('age', 'INT')
-       ->change();
-```
-
-3. Drop the "age" column from the "users" table:
-
-```PHP
-$schema = new Foxdb\Schema('users');
-$schema->dropColumn('age')
-       ->change();
-```
-
-4. Rename the "name" column to "full_name" in the "users" table:
-
-```PHP
-$schema = new Foxdb\Schema('users');
-$schema->renameColumn('name', 'full_name', 'VARCHAR(255)')
-       ->change();
-```
-
-5. Add a foreign key constraint to the "users" table referencing the "id" column in the "posts" table:
-
-```PHP
-$schema = new Foxdb\Schema('users');
-$schema->addForeign('posts_fk', 'post_id', 'posts', 'id')
-       ->change();
-```
-
-Overall, this class provides a convenient way to generate SQL queries for creating, altering and dropping database tables without having to write the queries manually.
