@@ -7,7 +7,13 @@ The `Schema` class in the `Foxdb` namespace provides a simple and intuitive inte
 The constructor method accepts a single argument `$table`, which is the name of the database table to create or modify.
 
 ```php
-$schema = new Foxdb\Schema('users');
+// ...
+use Foxdb\Schema;
+// ...
+```
+
+```PHP
+$schema = new Schema('users');
 ```
 
 ## `id($name='id')`
