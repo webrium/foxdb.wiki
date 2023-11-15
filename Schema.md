@@ -1,4 +1,4 @@
-# `Schema` Class Documentation.
+# `Schema` Class Documentation
 
 The `Schema` class in the `Foxdb` namespace provides a simple and intuitive interface for creating and modifying database tables. It offers various methods for defining different types of table columns, indices and constraints. Here is the documentation for the available public methods:
 
