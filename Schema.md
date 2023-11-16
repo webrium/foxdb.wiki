@@ -269,22 +269,19 @@ $schema->id()
        ->create();
 
 // add an age column to the table
-$schema->addColumn('age', 'INT')->nullable()->default(18)->change();
+$schema->addColumn()->integer('age')->after('name')->nullable()->default(18)->change();
 
 // rename the email column to login_email
-$schema->renameColumn('email', 'login_email', 'VARCHAR(255)')->change();
+$schema->renameColumn('mail')->string('email')->change();
 
 // drop the password column from the table
 $schema->dropColumn('password')->change();
 
 // add an index on the name column
-$schema->addIndex('name_index', ['name'])->change();
+$schema->addIndex('name_index', ['username'])->change();
 
 // add a foreign key constraint on the user_id column
 $schema->addForeign('user_id_foreign', 'user_id', 'users', 'id')->change();
-
-// drop the age column from the table
-$schema->dropColumn('age')->change();
 
 // drop the users table
 $sql = $schema->drop();
