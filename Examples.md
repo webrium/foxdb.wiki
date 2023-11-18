@@ -2,6 +2,10 @@
 
 Example: Get the number of rows along with the total value of the percent field
 
+``
+SELECT SUM(`percent` as 'sum'), count(*) as 'count' WHERE `client_id` = :client_id 
+``
+
 ```PHP
 $result = UserActivity::select(function($s){
             $s->sum('percent')->as('sum');
