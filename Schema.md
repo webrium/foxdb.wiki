@@ -42,7 +42,7 @@ $schema->integer('age');
 This method adds an big integer column with the specified name `$name`.
 
 ```php
-$schema->integer('age');
+$schema->bigInt('age');
 ```
 
 ## `string($name, $length=255)`
