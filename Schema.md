@@ -37,6 +37,14 @@ This method adds an integer column with the specified name `$name`.
 $schema->integer('age');
 ```
 
+## `bigInt($name)`
+
+This method adds an big integer column with the specified name `$name`.
+
+```php
+$schema->integer('age');
+```
+
 ## `string($name, $length=255)`
 
 This method adds a string column with the specified name `$name` and length `$length`, defaulting to `255`.
