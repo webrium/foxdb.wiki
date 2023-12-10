@@ -183,12 +183,12 @@ $schema->addColumn('age', 'INT')->nullable()->default(18);
 $sql = $schema->change();
 ```
 
-## `addColumn($name, $type, $after=null)`
+## `addColumn()`
 
-This method adds a new column named `$name` of the specified SQL data type `$type`. The optional parameter `$after` specifies the column to add this one after.
+This method adds a new column
 
 ```php
-$schema->addColumn('email', 'VARCHAR', 'name');
+$schema->addColumn()->text('description')->change();
 ```
 
 ## `dropColumn($name)`
@@ -204,15 +204,15 @@ $schema->dropColumn('phone');
 This method renames the column with the specified name `$name` to `$new_name` and changes its SQL data type to `$type`.
 
 ```php
-$schema->renameColumn('old_name', 'new_name', 'INT');
+$schema->renameColumn('old_name')->string('new_name');
 ```
 
-## `modifyColumn($name, $type)`
+## `modifyColumn()`
 
 This method modifies the SQL data type of the column with the specified name `$name` to `$type`.
 
 ```php
-$schema->modifyColumn('name', 'VARCHAR(50)');
+$schema->modifyColumn()->string('field_name');
 ```
 
 ## `addIndex($name, $columns, $type='INDEX')`
