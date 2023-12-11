@@ -316,9 +316,6 @@ $schema->dropColumn('password')->change();
 // add an index on the name column
 $schema->addIndex('name_index', ['username'])->change();
 
-// add a foreign key constraint on the user_id column
-$schema->addForeign('user_id_foreign', 'user_id', 'users', 'id')->change();
-
 // drop the users table
 $sql = $schema->drop();
 ```
