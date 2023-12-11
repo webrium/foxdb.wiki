@@ -171,6 +171,8 @@ This method adds a year column with the specified name `$name`.
 $schema->year('born_year');
 ```
 
+<br>
+
 ## Properties
 
 ### `default($value)`
